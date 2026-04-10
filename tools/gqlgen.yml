@@ -1,0 +1,46 @@
+schema:
+  - internal/gen/graphql/ent.graphql
+
+exec:
+  filename: internal/gen/graphql/generated.go
+  package: graphql
+
+model:
+  filename: internal/gen/graphql/models_gen.go
+  package: graphql
+
+resolver:
+  layout: follow-schema
+  dir: internal/gen/graphql
+  package: graphql
+
+autobind:
+  - github.com/MobasirSarkar/ems/internal/gen/ent
+  - github.com/MobasirSarkar/ems/pkg/types
+
+models:
+  ID:
+    model:
+      - github.com/google/uuid.UUID
+
+  UUID:
+    model:
+      - github.com/google/uuid.UUID
+
+  Node:
+    model:
+      - github.com/MobasirSarkar/ems/internal/gen/ent.Noder
+
+  Time:
+    model:
+      - time.Time
+
+  JSON:
+    model:
+      - github.com/MobasirSarkar/ems/pkg/types.JSON
+
+omit_slice_element_pointers: true
+struct_fields_always_pointers: false
+resolvers_always_return_pointers: true
+nullable_input_omittable: true
+skip_validation: true
